@@ -29,7 +29,7 @@ podman container rm -f $NAME-rabbitmq
 
 podman container rm -f $NAME-inventory-db
 podman container rm -f $NAME-collector-db
-podman container rm -f $NAME-collector-data
+podman container rm -f $NAME-collector-ds
 podman container rm -f $NAME-portfolio-db
 podman container rm -f $NAME-event-db
 podman container rm -f $NAME-keycloak-db

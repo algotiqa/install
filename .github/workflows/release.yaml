@@ -20,6 +20,22 @@ jobs:
           # Define release filenames using the tag name
           TAG_NAME="${{ github.ref_name }}"
           
+          chmod ugo+w data-collector/journal
+          chmod ugo+w data-collector/log
+          chmod ugo+w data-collector/staging
+          chmod ugo+w event-store/journal
+          chmod ugo+w event-store/log
+          chmod ugo+w gateway/log
+          chmod ugo+w inventory-server/journal
+          chmod ugo+w inventory-server/log
+          chmod ugo+w portfolio-trader/journal
+          chmod ugo+w portfolio-trader/log
+          chmod ugo+w storage-manager/journal
+          chmod ugo+w storage-manager/log
+          chmod ugo+w storage-manager/storage
+          chmod ugo+w system-adapter/journal
+          chmod ugo+w system-adapter/log
+
           # Create zip and tar.gz files excluding git internal metadata
           zip -r "../algotiqa-installer-${TAG_NAME}.zip" . -x "*.git*" "*.sh"
           tar -czvf "../algotiqa-installer-${TAG_NAME}.tar.gz" --exclude='.git' --exclude='*.sh' .

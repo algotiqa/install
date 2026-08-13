@@ -1,4 +1,12 @@
-# Algotiqa Standalone Install
+# Algotiqa Standalone Installer
+
+This document describes the installer from a technical point of view. 
+
+If you want to install Algotiqa in your local system, please follow the instructions located here: 
+https://github.com/algotiqa/docs/blob/main/deployment/local-installation/main.adoc
+
+
+## Description
 
 A local, standalone deployment of the **Algotiqa** platform using Docker Compose
 (or Podman). The whole stack is pulled from prebuilt images
