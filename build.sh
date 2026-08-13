@@ -1,16 +1,21 @@
 #!/bin/sh
 
-cp ../data-collector/config/*   data-collector/config
-cp ../event-store/config/*      event-store/config
-cp ../gateway/config/*          gateway/config
-cp ../inventory-server/config/* inventory-server/config
-cp ../portfolio-trader/config/* portfolio-trader/config
-cp ../storage-manager/config/*  storage-manager/config
-cp ../system-adapter/config/*   system-adapter/config
+copy() {
+	name=$1
+  [ -e ../$name/config  ] && cp -a ../$name/config   $name
+  [ -e ../$name/default ] && cp -a ../$name/default  $name
+}
+
+copy data-collector
+copy event-store
+copy gateway
+copy inventory-server
+copy portfolio-trader
+copy storage-manager
+copy system-adapter
 
 cp ../environment/identity-provider/config/* keycloak/config
 cp ../environment/identity-provider/algotiqa-realm.json keycloak/import
 cp ../environment/certificate/browser.p12 .
-cp -a ../storage-manager/default storage-manager
 
 find . -type f -name "server.key" -exec chmod ugo+r {} +
