@@ -44,6 +44,8 @@ services:
     container_name: ${NAME}-inventory-server
     image: ghcr.io/algotiqa/inventory-server:0.9.3
     restart: always
+    environment:
+      ALGO_AUTHENTICATION_CURRENCY_APIKEY: ${CURRENCY_APIKEY}
     volumes:
       - ./inventory-server/config:/app/config
       - ./inventory-server/journal:/app/journal
@@ -99,6 +101,8 @@ services:
     container_name: ${NAME}-data-collector
     image: ghcr.io/algotiqa/data-collector:0.9.4
     restart: always
+    environment:
+      ALGO_AUTHENTICATION_CLIENTSECRET: ${CLIENTSECRET}
     volumes:
       - ./data-collector/config:/app/config
       - ./data-collector/journal:/app/journal
@@ -190,6 +194,8 @@ services:
     container_name: ${NAME}-portfolio-trader
     image: ghcr.io/algotiqa/portfolio-trader:0.9.2
     restart: always
+    environment:
+      ALGO_AUTHENTICATION_CLIENTSECRET: ${CLIENTSECRET}
     volumes:
       - ./portfolio-trader/config:/app/config
       - ./portfolio-trader/journal:/app/journal
