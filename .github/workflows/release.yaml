@@ -1,0 +1,37 @@
+name: Release pipeline
+
+on:
+  push:
+    tags: [ 'v*.*.*' ]
+
+permissions:
+  contents: write  # Required to create GitHub Releases and upload binaries
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Create archives
+        run: |
+          # Define release filenames using the tag name
+          TAG_NAME="${{ github.ref_name }}"
+          
+          # Create zip and tar.gz files excluding git internal metadata
+          zip -r "algotiqa-installer-${TAG_NAME}.zip" . -x "*.git*"
+          tar -czvf "algotiqa-installer-${TAG_NAME}.tar.gz" --exclude='.git' .
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Algotiqa installer ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            algotiqa-installer-${{ github.ref_name }}.zip
+            algotiqa-installer-${{ github.ref_name }}.tar.gz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
