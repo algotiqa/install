@@ -29,7 +29,7 @@ services:
 
   gui:
     container_name: ${NAME}-gui
-    image: ghcr.io/algotiqa/gui:0.9.1
+    image: ghcr.io/algotiqa/gui:0.9.2
     restart: always
     volumes:
       - ./gui/log:/var/log/nginx
@@ -249,7 +249,7 @@ services:
 
   system-adapter:
     container_name: ${NAME}-system-adapter
-    image: ghcr.io/algotiqa/system-adapter:0.9.1
+    image: ghcr.io/algotiqa/system-adapter:0.9.2
     restart: always
     volumes:
       - ./system-adapter/config:/app/config
