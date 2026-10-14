@@ -29,7 +29,7 @@ services:
 
   gui:
     container_name: ${NAME}-gui
-    image: ghcr.io/algotiqa/gui:0.9.4
+    image: ghcr.io/algotiqa/gui:0.9.5
     restart: always
     volumes:
       - ./gui/log:/var/log/nginx
@@ -42,7 +42,7 @@ services:
 
   inventory-server:
     container_name: ${NAME}-inventory-server
-    image: ghcr.io/algotiqa/inventory-server:0.9.4
+    image: ghcr.io/algotiqa/inventory-server:0.9.5
     restart: always
     environment:
       ALGO_AUTHENTICATION_CURRENCY_APIKEY: ${CURRENCY_APIKEY}
