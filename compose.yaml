@@ -170,7 +170,7 @@ services:
 
   collector-ds:
     container_name: ${NAME}-collector-ds
-    image: docker.io/timescale/timescaledb:2.24.0-pg16
+    image: docker.io/timescale/timescaledb:2.31.0-pg16
     restart: always
     environment:
       POSTGRES_USER: admin
@@ -346,7 +346,7 @@ services:
 
   keycloak:
     container_name: ${NAME}-keycloak
-    image: quay.io/keycloak/keycloak:26.7.5
+    image: quay.io/keycloak/keycloak:26.8.1
     restart: always
     command:
       - "start"
@@ -374,7 +374,7 @@ services:
 
   keycloak-db:
     container_name: ${NAME}-keycloak-db
-    image: docker.io/mysql:9.7.2
+    image: docker.io/mysql:9.7.4
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
@@ -397,7 +397,7 @@ services:
 
   rabbitmq:
     container_name: ${NAME}-rabbitmq
-    image: docker.io/rabbitmq:3.12.14-management
+    image: docker.io/rabbitmq:4.3.7-management
     restart: always
     hostname: algotiqa
     environment:
